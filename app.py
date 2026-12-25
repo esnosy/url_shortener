@@ -9,7 +9,7 @@ from flask_limiter.util import get_remote_address
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import select
 
-from .models import URL, Base
+from models import URL, Base
 
 load_dotenv()
 
