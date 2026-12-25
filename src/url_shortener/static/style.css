@@ -1,0 +1,62 @@
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+.pill-group {
+    display: inline-flex;
+    align-items: stretch;
+}
+
+.pill-text {
+    height: 40px;
+    padding: 0 18px;
+    border: 1.5px solid #222;
+    border-radius: 20px 0 0 20px;
+    background: #fff;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.pill-button {
+    height: 40px;
+    padding: 0 20px;
+    margin-left: -1px;
+    border: 1.5px solid #222;
+    border-radius: 0 20px 20px 0;
+    background: #efefef;
+    color: #111;
+    font-weight: 600;
+    box-sizing: border-box;
+    cursor: pointer;
+
+    /* keeps button cleanly above the input border during hover/focus */
+    position: relative;
+    z-index: 1;
+
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        transform 120ms ease,
+        box-shadow 180ms ease;
+}
+
+.pill-button:hover {
+    background: #222;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+}
+
+.pill-button:active {
+    transform: translateY(1px) scale(0.97);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+.pill-button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}

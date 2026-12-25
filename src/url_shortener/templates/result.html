@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="container">
+    <div class="pill-group">
+        <input id="short-url" type="text" class="pill-text" value="{{ short_url }}" disabled>
+        <button id="copy-button" class="pill-button" onclick="copyShortURL()">Copy</button>
+    </div>
+</div>
+<script>
+    async function copyShortURL() {
+        const shortURLElem = document.getElementById("short-url");
+        if (!shortURLElem) return;
+        const shortURL = shortURLElem.value;
+        try {
+            await navigator.clipboard.writeText(shortURL);
+            const copyButton = document.getElementById("copy-button");
+            if (!copyButton) return;
+            copyButton.innerText = "Copied!";
+        } catch {
+            copyButton.innerText = "Failed to copy :(";
+        }
+    }
+</script>
+{% endblock %}

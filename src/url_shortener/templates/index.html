@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="container">
+    <form action="/shorten" method="post">
+        <div class="pill-group">
+            <input class="pill-text" type="text" name="url">
+            <input class="pill-button" type="submit" value="Shorten">
+        </div>
+    </form>
+</div>
+{% endblock %}

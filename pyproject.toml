@@ -1,0 +1,28 @@
+[project]
+name = "url-shortener"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Eyad Senosy", email = "esnosy@proton.me" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "flask>=3.1.3",
+    "flask-limiter>=4.1.1",
+    "flask-sqlalchemy>=3.1.1",
+    "psycopg>=3.3.11",
+    "psycopg-binary>=3.3.11",
+    "python-dotenv>=1.2.4",
+    "validators>=0.36.0",
+]
+
+[project.scripts]
+url-shortener = "url_shortener:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.vercel]
+entrypoint = "url_shortener:app"
