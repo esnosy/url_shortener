@@ -4,6 +4,8 @@ from hashlib import sha256
 import validators
 from dotenv import load_dotenv
 from flask import Flask, abort, redirect, render_template, request, url_for
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import select
 
@@ -38,6 +40,13 @@ db.init_app(app)
 with app.app_context():
     db.create_all()
 
+limiter = Limiter(
+    get_remote_address,
+    app=app,
+    default_limits=["200 per day", "50 per hour"],
+    storage_uri="memory://",
+)
+
 
 @app.get("/")
 def index():
@@ -45,6 +54,7 @@ def index():
 
 
 @app.post("/shorten")
+@limiter.limit("1/second", override_defaults=False)
 def shorten():
     url = request.form.get("url")
     if url is None:
